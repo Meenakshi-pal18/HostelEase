@@ -1,0 +1,66 @@
+{% extends "layouts/base.html" %}
+{% block title %}Manage Students | HostelEase{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div><p class="eyebrow">Admission and allocation</p><h1 class="page-title">Students</h1></div>
+    <button class="btn btn-gradient" data-bs-toggle="modal" data-bs-target="#addStudent"><i class="bi bi-person-plus me-2"></i>Add Student</button>
+</div>
+<div class="glass-card p-4">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Name</th><th>Roll No</th><th>Course</th><th>Room</th><th>Fee</th><th>Allocate</th></tr></thead>
+            <tbody>
+            {% for student in students %}
+            <tr>
+                <td><strong>{{ student.name }}</strong><div class="muted small">{{ student.email }}</div></td>
+                <td>{{ student.roll_no }}</td>
+                <td>{{ student.course }}<div class="muted small">{{ student.year }}</div></td>
+                <td>{{ student.room_number or 'Not allocated' }}</td>
+                <td><span class="badge-soft status-{{ student.payment_status }}">{{ student.payment_status }}</span></td>
+                <td>
+                    <form class="d-flex gap-2" method="post" action="{{ url_for('admin.allocate_room') }}">
+                        <input type="hidden" name="student_id" value="{{ student.id }}">
+                        <select class="form-select form-select-sm" name="room_id" required>
+                            {% for room in rooms %}
+                            <option value="{{ room.id }}">{{ room.room_number }} ({{ room.available }} free)</option>
+                            {% endfor %}
+                        </select>
+                        <button class="btn btn-sm btn-gradient" type="submit">Save</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="modal fade" id="addStudent" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content glass-card">
+            <div class="modal-header border-0"><h5 class="modal-title fw-bold">Add Student</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+            <form method="post">
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label">Name</label><input class="form-control" name="name" required></div>
+                        <div class="col-md-6"><label class="form-label">Username</label><input class="form-control" name="username" required></div>
+                        <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" name="email" type="email" required></div>
+                        <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" required></div>
+                        <div class="col-md-4"><label class="form-label">Roll No</label><input class="form-control" name="roll_no" required></div>
+                        <div class="col-md-4"><label class="form-label">Course</label><input class="form-control" name="course" required></div>
+                        <div class="col-md-4"><label class="form-label">Year</label><input class="form-control" name="year" required></div>
+                        <div class="col-md-6"><label class="form-label">Guardian</label><input class="form-control" name="guardian_name"></div>
+                        <div class="col-md-6"><label class="form-label">Guardian Phone</label><input class="form-control" name="guardian_phone"></div>
+                        <div class="col-md-12"><label class="form-label">Address</label><input class="form-control" name="address"></div>
+                        <div class="col-md-6"><label class="form-label">Room</label><select class="form-select" name="room_id"><option value="">Allocate later</option>{% for room in rooms %}<option value="{{ room.id }}">{{ room.room_number }}</option>{% endfor %}</select></div>
+                        <div class="col-md-6"><label class="form-label">Due Date</label><input class="form-control" name="due_date" type="date" required></div>
+                        <div class="col-md-4"><label class="form-label">Total Fee</label><input class="form-control" name="total_fee" type="number" value="84000" required></div>
+                        <div class="col-md-4"><label class="form-label">Paid</label><input class="form-control" name="paid_amount" type="number" value="0" required></div>
+                        <div class="col-md-4"><label class="form-label">Status</label><select class="form-select" name="payment_status"><option>Unpaid</option><option>Partial</option><option>Paid</option></select></div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0"><button class="btn btn-gradient" type="submit">Create Student</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

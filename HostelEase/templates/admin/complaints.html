@@ -1,0 +1,29 @@
+{% extends "layouts/base.html" %}
+{% block title %}Complaints | HostelEase{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">Maintenance desk</p><h1 class="page-title">Complaints</h1></div></div>
+<div class="glass-card p-4">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Issue</th><th>Student</th><th>Priority</th><th>Status</th><th>Update</th></tr></thead>
+            <tbody>
+            {% for c in complaints %}
+            <tr>
+                <td><strong>{{ c.subject }}</strong><div class="muted small">{{ c.category }} · {{ c.description }}</div></td>
+                <td>{{ c.name }}<div class="muted small">{{ c.roll_no }} · {{ c.room_number or 'NA' }}</div></td>
+                <td><span class="badge-soft priority-{{ c.priority }}">{{ c.priority }}</span></td>
+                <td><span class="badge-soft status-{{ c.status.split()[0] }}">{{ c.status }}</span></td>
+                <td>
+                    <form method="post" class="d-flex gap-2">
+                        <input type="hidden" name="complaint_id" value="{{ c.id }}">
+                        <select class="form-select form-select-sm" name="status"><option>Pending</option><option>In Progress</option><option>Resolved</option></select>
+                        <button class="btn btn-sm btn-gradient" type="submit">Save</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

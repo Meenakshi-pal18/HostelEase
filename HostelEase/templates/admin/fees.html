@@ -1,0 +1,28 @@
+{% extends "layouts/base.html" %}
+{% block title %}Fees | HostelEase{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">Collection records</p><h1 class="page-title">Fees</h1></div></div>
+<div class="glass-card p-4">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Student</th><th>Total</th><th>Paid</th><th>Pending</th><th>Due</th><th>Status</th><th>Update</th></tr></thead>
+            <tbody>
+            {% for fee in fees %}
+            <tr>
+                <td><strong>{{ fee.name }}</strong><div class="muted small">{{ fee.roll_no }}</div></td>
+                <form method="post">
+                    <input type="hidden" name="fee_id" value="{{ fee.id }}">
+                    <td><input class="form-control form-control-sm" name="total_fee" type="number" value="{{ fee.total_fee }}"></td>
+                    <td><input class="form-control form-control-sm" name="paid_amount" type="number" value="{{ fee.paid_amount }}"></td>
+                    <td>Rs. {{ "{:,.0f}".format(fee.pending) }}</td>
+                    <td><input class="form-control form-control-sm" name="due_date" type="date" value="{{ fee.due_date }}"></td>
+                    <td><span class="badge-soft status-{{ fee.payment_status }}">{{ fee.payment_status }}</span></td>
+                    <td><button class="btn btn-sm btn-gradient" type="submit">Save</button></td>
+                </form>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

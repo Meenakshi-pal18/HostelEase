@@ -1,0 +1,35 @@
+{% extends "layouts/base.html" %}
+{% block title %}Rooms | HostelEase{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div><p class="eyebrow">Capacity and availability</p><h1 class="page-title">Rooms</h1></div>
+</div>
+<div class="row g-4">
+    <div class="col-xl-4">
+        <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3">Add Room</h5>
+            <form method="post" class="vstack gap-3">
+                <input class="form-control" name="room_number" placeholder="A-103" required>
+                <input class="form-control" name="floor" placeholder="Ground Floor" required>
+                <input class="form-control" name="capacity" type="number" min="1" placeholder="Capacity" required>
+                <select class="form-select" name="status"><option>Available</option><option>Maintenance</option></select>
+                <button class="btn btn-gradient" type="submit">Save Room</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-xl-8">
+        <div class="row g-3">
+            {% for room in rooms %}
+            <div class="col-md-6">
+                <div class="glass-card hover-card p-4 h-100">
+                    <div class="d-flex justify-content-between"><h5 class="fw-bold">{{ room.room_number }}</h5><span class="badge-soft status-{{ room.status }}">{{ room.status }}</span></div>
+                    <div class="muted">{{ room.floor }}</div>
+                    <div class="progress my-3"><div class="progress-bar" style="width: {{ (room.occupied / room.capacity * 100)|round }}%"></div></div>
+                    <div class="d-flex justify-content-between"><span>{{ room.occupied }}/{{ room.capacity }} occupied</span><span class="muted">{{ room.available }} seats free</span></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

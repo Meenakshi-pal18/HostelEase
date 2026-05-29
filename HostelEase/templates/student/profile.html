@@ -1,0 +1,17 @@
+{% extends "layouts/base.html" %}
+{% block title %}Profile | HostelEase{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">{{ student.roll_no }}</p><h1 class="page-title">Profile</h1></div></div>
+<div class="glass-card p-4">
+    <form method="post" class="row g-3">
+        <div class="col-md-6"><label class="form-label">Name</label><input class="form-control" value="{{ student.name }}" disabled></div>
+        <div class="col-md-6"><label class="form-label">Course</label><input class="form-control" value="{{ student.course }} · {{ student.year }}" disabled></div>
+        <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" name="email" value="{{ student.email }}" type="email"></div>
+        <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" value="{{ student.phone }}"></div>
+        <div class="col-md-6"><label class="form-label">Guardian Name</label><input class="form-control" name="guardian_name" value="{{ student.guardian_name }}"></div>
+        <div class="col-md-6"><label class="form-label">Guardian Phone</label><input class="form-control" name="guardian_phone" value="{{ student.guardian_phone }}"></div>
+        <div class="col-12"><label class="form-label">Address</label><textarea class="form-control" name="address" rows="4">{{ student.address }}</textarea></div>
+        <div class="col-12"><button class="btn btn-gradient" type="submit">Update Profile</button></div>
+    </form>
+</div>
+{% endblock %}

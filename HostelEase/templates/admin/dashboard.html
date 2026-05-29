@@ -1,0 +1,84 @@
+{% extends "layouts/base.html" %}
+{% block title %}Admin Dashboard | HostelEase{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Warden control room</p>
+        <h1 class="page-title">Good day, {{ session.name }}</h1>
+    </div>
+    <a class="btn btn-gradient" href="{{ url_for('admin.notices') }}"><i class="bi bi-plus-circle me-2"></i>Post Notice</a>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3"><div class="glass-card stat-card hover-card"><div class="stat-icon"><i class="bi bi-people"></i></div><div class="stat-value">{{ stats.total_students }}</div><div class="muted">Total students</div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="glass-card stat-card hover-card"><div class="stat-icon"><i class="bi bi-door-open"></i></div><div class="stat-value">{{ stats.total_rooms }}</div><div class="muted">Total rooms</div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="glass-card stat-card hover-card"><div class="stat-icon"><i class="bi bi-building-check"></i></div><div class="stat-value">{{ stats.occupied_rooms }}</div><div class="muted">Occupied rooms</div></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="glass-card stat-card hover-card"><div class="stat-icon"><i class="bi bi-exclamation-diamond"></i></div><div class="stat-value">{{ stats.pending_complaints }}</div><div class="muted">Pending complaints</div></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-xl-7">
+        <div class="glass-card p-4 chart-box">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Room Occupancy</h5>
+                <span class="badge-soft">Live seats</span>
+            </div>
+            <canvas id="roomChart"></canvas>
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="glass-card p-4 chart-box">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Complaints</h5>
+                <span class="badge-soft">Status mix</span>
+            </div>
+            <canvas id="complaintChart"></canvas>
+        </div>
+    </div>
+</div>
+<div class="row g-4 mt-1">
+    <div class="col-xl-7">
+        <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3">Room Snapshot</h5>
+            <div class="mini-list">
+                {% for room in rooms %}
+                <div class="mini-item">
+                    <div class="d-flex justify-content-between gap-3 mb-2">
+                        <div><strong>{{ room.room_number }}</strong> <span class="muted small">{{ room.floor }}</span></div>
+                        <span class="badge-soft status-{{ room.status }}">{{ room.status }}</span>
+                    </div>
+                    <div class="progress"><div class="progress-bar" style="width: {{ (room.occupied / room.capacity * 100)|round }}%"></div></div>
+                    <div class="muted small mt-2">{{ room.occupied }}/{{ room.capacity }} occupied, {{ room.available }} available</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="glass-card p-4 mb-4">
+            <h5 class="fw-bold mb-3">Fee Collection</h5>
+            <div class="stat-value">Rs. {{ "{:,.0f}".format(stats.fee_paid) }}</div>
+            <div class="muted">Collected out of Rs. {{ "{:,.0f}".format(stats.fee_total) }}</div>
+            <div class="progress mt-3"><div class="progress-bar" style="width: {{ (stats.fee_paid / stats.fee_total * 100)|round if stats.fee_total else 0 }}%"></div></div>
+        </div>
+        <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3">Recent Complaints</h5>
+            <div class="mini-list">
+                {% for complaint in complaints %}
+                <div class="mini-item">
+                    <div class="d-flex justify-content-between gap-2">
+                        <strong>{{ complaint.subject }}</strong>
+                        <span class="badge-soft status-{{ complaint.status.split()[0] }}">{{ complaint.status }}</span>
+                    </div>
+                    <div class="muted small">{{ complaint.name }} · {{ complaint.category }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+drawBar("roomChart", [{% for room in rooms %}"{{ room.room_number }}",{% endfor %}], [{% for room in rooms %}{{ room.occupied }},{% endfor %}]);
+drawDoughnut("complaintChart", ["Pending", "In Progress", "Resolved"], [{{ status_counts.get('Pending', 0) }}, {{ status_counts.get('In Progress', 0) }}, {{ status_counts.get('Resolved', 0) }}]);
+</script>
+{% endblock %}

@@ -1,0 +1,33 @@
+.stat-card {
+    padding: 1.15rem;
+    min-height: 138px;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-top: 1rem;
+}
+
+.chart-box {
+    min-height: 280px;
+}
+
+.progress {
+    height: 0.55rem;
+    background: rgba(148, 163, 184, 0.15);
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}

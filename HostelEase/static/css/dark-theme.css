@@ -1,0 +1,25 @@
+:root {
+    --primary: #6C63FF;
+    --secondary: #8B5CF6;
+    --accent: #3B82F6;
+    --bg: #0F172A;
+    --sidebar: #111827;
+    --card: #1E293B;
+    --card-soft: rgba(30, 41, 59, 0.72);
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --border: rgba(148, 163, 184, 0.16);
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+}
+
+[data-theme="light"] {
+    --bg: #EEF2FF;
+    --sidebar: #111827;
+    --card: #FFFFFF;
+    --card-soft: rgba(255, 255, 255, 0.82);
+    --text: #0F172A;
+    --muted: #64748B;
+    --border: rgba(15, 23, 42, 0.12);
+}

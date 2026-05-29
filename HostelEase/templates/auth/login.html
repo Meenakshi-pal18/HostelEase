@@ -1,0 +1,60 @@
+{% extends "layouts/base.html" %}
+{% block title %}Login | HostelEase{% endblock %}
+{% block content %}
+<section class="login-panel">
+    <div class="login-hero">
+        <div>
+            <div class="brand-box p-0">
+                <div class="brand-mark">HE</div>
+                <div>
+                    <div class="brand-name">HostelEase</div>
+                    <div class="brand-subtitle">Hostel office dashboard</div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <p class="eyebrow">Narmada College Hostel</p>
+            <h1 class="page-title">Room, fees, complaints, notices and mess menu in one place.</h1>
+            <p class="muted mt-3 mb-0">Made for a real hostel workflow: warden updates records, students check status and raise issues without visiting the office for every small thing.</p>
+        </div>
+    </div>
+    <div class="login-form">
+        <div class="mb-4">
+            <p class="eyebrow">Secure session login</p>
+            <h2 class="fw-bold">Welcome back</h2>
+            <p class="muted">Choose a panel first. Demo credentials fill automatically.</p>
+        </div>
+        <div class="demo-login-grid">
+            <form method="post" action="{{ url_for('auth.login') }}">
+                <input type="hidden" name="role" value="admin">
+                <input type="hidden" name="username" value="warden">
+                <input type="hidden" name="password" value="admin123">
+                <button class="panel-login-button" type="submit">
+                    <span class="role-icon"><i class="bi bi-shield-lock"></i></span>
+                    <span>
+                        <span class="fw-bold d-block">Open Admin Panel</span>
+                        <span class="muted small">warden / admin123</span>
+                    </span>
+                </button>
+            </form>
+
+            <form method="post" action="{{ url_for('auth.login') }}">
+                <input type="hidden" name="role" value="student">
+                <input type="hidden" name="username" value="rahul">
+                <input type="hidden" name="password" value="student123">
+                <button class="panel-login-button" type="submit">
+                    <span class="role-icon"><i class="bi bi-mortarboard"></i></span>
+                    <span>
+                        <span class="fw-bold d-block">Open Student Panel</span>
+                        <span class="muted small">rahul / student123</span>
+                    </span>
+                </button>
+            </form>
+        </div>
+        <div class="text-center mt-3">
+            <span class="muted">New student?</span>
+            <a class="fw-semibold" href="{{ url_for('auth.register') }}">Create account</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "layouts/base.html" %}
+{% block title %}Weekly Mess Menu | HostelEase{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">Dining hall plan</p><h1 class="page-title">Weekly Mess Menu</h1></div></div>
+<div class="row g-3">
+    {% for item in menu %}
+    <div class="col-lg-6 col-xl-4">
+        <div class="glass-card p-4 h-100 hover-card">
+            <h5 class="fw-bold">{{ item.day }}</h5>
+            <div class="mini-list mt-3">
+                <div class="mini-item"><span class="muted small">Breakfast</span><div>{{ item.breakfast }}</div></div>
+                <div class="mini-item"><span class="muted small">Lunch</span><div>{{ item.lunch }}</div></div>
+                <div class="mini-item"><span class="muted small">Snacks</span><div>{{ item.snacks }}</div></div>
+                <div class="mini-item"><span class="muted small">Dinner</span><div>{{ item.dinner }}</div></div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

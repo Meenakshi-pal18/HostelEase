@@ -1,0 +1,31 @@
+<div class="brand-box">
+    <div class="brand-mark">HE</div>
+    <div>
+        <div class="brand-name">HostelEase</div>
+        <div class="brand-subtitle">Narmada Boys & Girls Hostel</div>
+    </div>
+</div>
+<nav class="nav flex-column sidebar-nav">
+    {% if session.get('role') == 'admin' %}
+    <a class="nav-link" href="{{ url_for('admin.dashboard') }}"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+    <a class="nav-link" href="{{ url_for('admin.students') }}"><i class="bi bi-people"></i> Students</a>
+    <a class="nav-link" href="{{ url_for('admin.rooms') }}"><i class="bi bi-door-open"></i> Rooms</a>
+    <a class="nav-link" href="{{ url_for('admin.complaints') }}"><i class="bi bi-tools"></i> Complaints</a>
+    <a class="nav-link" href="{{ url_for('admin.fees') }}"><i class="bi bi-receipt"></i> Fees</a>
+    <a class="nav-link" href="{{ url_for('admin.notices') }}"><i class="bi bi-megaphone"></i> Notices</a>
+    <a class="nav-link" href="{{ url_for('admin.mess') }}"><i class="bi bi-cup-hot"></i> Mess Menu</a>
+    {% else %}
+    <a class="nav-link" href="{{ url_for('student.dashboard') }}"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+    <a class="nav-link" href="{{ url_for('student.complaints') }}"><i class="bi bi-chat-square-text"></i> Complaints</a>
+    <a class="nav-link" href="{{ url_for('student.notices') }}"><i class="bi bi-megaphone"></i> Notices</a>
+    <a class="nav-link" href="{{ url_for('student.mess') }}"><i class="bi bi-cup-hot"></i> Mess Menu</a>
+    <a class="nav-link" href="{{ url_for('student.profile') }}"><i class="bi bi-person"></i> Profile</a>
+    {% endif %}
+</nav>
+<div class="sidebar-footer">
+    <button class="theme-toggle" id="themeToggle" type="button">
+        <i class="bi bi-moon-stars"></i>
+        <span>Dark mode</span>
+    </button>
+    <a class="logout-link" href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-left"></i> Logout</a>
+</div>

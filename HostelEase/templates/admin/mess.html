@@ -1,0 +1,22 @@
+{% extends "layouts/base.html" %}
+{% block title %}Mess Menu | HostelEase{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">Kitchen schedule</p><h1 class="page-title">Mess Menu</h1></div></div>
+<div class="row g-3">
+    {% for item in menu %}
+    <div class="col-xl-6">
+        <div class="glass-card p-4">
+            <div class="d-flex justify-content-between mb-3"><h5 class="fw-bold">{{ item.day }}</h5><span class="badge-soft">Updated {{ item.updated_at[:10] }}</span></div>
+            <form method="post" class="row g-3">
+                <input type="hidden" name="day" value="{{ item.day }}">
+                <div class="col-md-6"><label class="form-label">Breakfast</label><input class="form-control" name="breakfast" value="{{ item.breakfast }}"></div>
+                <div class="col-md-6"><label class="form-label">Lunch</label><input class="form-control" name="lunch" value="{{ item.lunch }}"></div>
+                <div class="col-md-6"><label class="form-label">Snacks</label><input class="form-control" name="snacks" value="{{ item.snacks }}"></div>
+                <div class="col-md-6"><label class="form-label">Dinner</label><input class="form-control" name="dinner" value="{{ item.dinner }}"></div>
+                <div class="col-12"><button class="btn btn-gradient" type="submit">Update {{ item.day }}</button></div>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

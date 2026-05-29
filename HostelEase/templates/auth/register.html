@@ -1,0 +1,88 @@
+{% extends "layouts/base.html" %}
+{% block title %}Create Account | HostelEase{% endblock %}
+{% block content %}
+<section class="login-panel">
+    <div class="login-hero">
+        <div>
+            <div class="brand-box p-0">
+                <div class="brand-mark">HE</div>
+                <div>
+                    <div class="brand-name">HostelEase</div>
+                    <div class="brand-subtitle">Student registration</div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <p class="eyebrow">Narmada College Hostel</p>
+            <h1 class="page-title">Create your hostel student account.</h1>
+            <p class="muted mt-3 mb-0">After registration, the warden can allocate your room and update your fee payment record.</p>
+        </div>
+    </div>
+    <div class="login-form">
+        <div class="mb-4">
+            <p class="eyebrow">Student self registration</p>
+            <h2 class="fw-bold">Create Account</h2>
+            <p class="muted">Use your college roll number and active phone number.</p>
+        </div>
+        <form method="post" class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                <input class="form-control" name="name" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Username</label>
+                <input class="form-control" name="username" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input class="form-control" name="email" type="email" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <input class="form-control" name="phone" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Roll No</label>
+                <input class="form-control" name="roll_no" placeholder="CSE24H021" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Course</label>
+                <input class="form-control" name="course" placeholder="B.Tech CSE" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Year</label>
+                <select class="form-select" name="year" required>
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Guardian Name</label>
+                <input class="form-control" name="guardian_name">
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Guardian Phone</label>
+                <input class="form-control" name="guardian_phone">
+            </div>
+            <div class="col-12">
+                <label class="form-label">Address</label>
+                <textarea class="form-control" name="address" rows="3"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Password</label>
+                <input class="form-control" name="password" type="password" minlength="6" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Confirm Password</label>
+                <input class="form-control" name="confirm_password" type="password" minlength="6" required>
+            </div>
+            <div class="col-12 d-grid gap-2">
+                <button class="btn btn-gradient btn-lg" type="submit">Create Student Account</button>
+                <a class="btn btn-outline-light" href="{{ url_for('auth.login') }}">Back to Login</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

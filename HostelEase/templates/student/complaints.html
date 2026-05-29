@@ -1,0 +1,36 @@
+{% extends "layouts/base.html" %}
+{% block title %}My Complaints | HostelEase{% endblock %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">Raise and track hostel issues</p><h1 class="page-title">My Complaints</h1></div></div>
+<div class="row g-4">
+    <div class="col-xl-4">
+        <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3">Submit Complaint</h5>
+            <form method="post" class="vstack gap-3">
+                <select class="form-select" name="category" required><option>Electricity</option><option>Water</option><option>Internet</option><option>Mess</option><option>Other</option></select>
+                <select class="form-select" name="priority" required><option>Low</option><option>Medium</option><option>High</option></select>
+                <input class="form-control" name="subject" placeholder="Short subject" required>
+                <textarea class="form-control" name="description" rows="5" placeholder="Explain the issue clearly" required></textarea>
+                <button class="btn btn-gradient" type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-xl-8">
+        <div class="mini-list">
+            {% for c in complaints %}
+            <div class="glass-card p-4 hover-card">
+                <div class="d-flex justify-content-between gap-3">
+                    <h5 class="fw-bold mb-1">{{ c.subject }}</h5>
+                    <span class="badge-soft status-{{ c.status.split()[0] }}">{{ c.status }}</span>
+                </div>
+                <p class="muted mb-2">{{ c.description }}</p>
+                <span class="badge-soft">{{ c.category }}</span>
+                <span class="badge-soft priority-{{ c.priority }}">{{ c.priority }}</span>
+            </div>
+            {% else %}
+            <div class="glass-card p-4">No complaints submitted yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

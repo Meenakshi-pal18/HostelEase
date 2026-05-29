@@ -1,0 +1,57 @@
+{% extends "layouts/base.html" %}
+{% block title %}Student Dashboard | HostelEase{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">{{ student.roll_no }} · {{ student.course }}</p>
+        <h1 class="page-title">Hi, {{ student.name.split()[0] }}</h1>
+    </div>
+    <a class="btn btn-gradient" href="{{ url_for('student.complaints') }}"><i class="bi bi-plus-circle me-2"></i>New Complaint</a>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="glass-card stat-card"><div class="stat-icon"><i class="bi bi-door-open"></i></div><div class="stat-value">{{ student.room_number or 'NA' }}</div><div class="muted">{{ student.floor or 'Room not allocated' }}</div></div></div>
+    <div class="col-md-4"><div class="glass-card stat-card"><div class="stat-icon"><i class="bi bi-wallet2"></i></div><div class="stat-value">Rs. {{ "{:,.0f}".format(fee.pending) }}</div><div class="muted">Pending fee · {{ fee.payment_status }}</div></div></div>
+    <div class="col-md-4"><div class="glass-card stat-card"><div class="stat-icon"><i class="bi bi-tools"></i></div><div class="stat-value">{{ complaints|length }}</div><div class="muted">Recent complaint updates</div></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-xl-7">
+        <div class="glass-card p-4 mb-4">
+            <h5 class="fw-bold mb-3">Allocated Room</h5>
+            <div class="row g-3">
+                <div class="col-sm-6"><div class="mini-item"><div class="muted small">Room Number</div><strong>{{ student.room_number or 'Not allocated' }}</strong></div></div>
+                <div class="col-sm-6"><div class="mini-item"><div class="muted small">Capacity</div><strong>{{ student.occupied or 0 }}/{{ student.capacity or 0 }} seats filled</strong></div></div>
+            </div>
+        </div>
+        <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3">Weekly Mess Menu</h5>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead>
+                    <tbody>
+                    {% for item in menu %}
+                    <tr><td class="fw-semibold">{{ item.day }}</td><td>{{ item.breakfast }}</td><td>{{ item.lunch }}</td><td>{{ item.dinner }}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="glass-card p-4 mb-4">
+            <h5 class="fw-bold mb-3">Fee Status</h5>
+            <div class="d-flex justify-content-between"><span class="muted">Total</span><strong>Rs. {{ "{:,.0f}".format(fee.total_fee) }}</strong></div>
+            <div class="d-flex justify-content-between mt-2"><span class="muted">Paid</span><strong>Rs. {{ "{:,.0f}".format(fee.paid_amount) }}</strong></div>
+            <div class="d-flex justify-content-between mt-2"><span class="muted">Due date</span><strong>{{ fee.due_date }}</strong></div>
+            <div class="progress mt-3"><div class="progress-bar" style="width: {{ (fee.paid_amount / fee.total_fee * 100)|round }}%"></div></div>
+        </div>
+        <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3">Notice Board</h5>
+            <div class="mini-list">
+                {% for notice in notices %}
+                <div class="mini-item"><strong>{{ notice.title }}</strong><p class="muted small mb-0 mt-1">{{ notice.content }}</p></div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
