@@ -94,3 +94,7 @@ The database is created automatically at first run inside the `database` folder.
 | Admin/Warden | `warden` | `admin123` |
 | Student | `rahul` | `student123` |
 | Student | `ananya` | `student123` |
+
+## Live Demo
+
+🔗 https://hostelease-2-dr5k.onrender.com
